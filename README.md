@@ -22,11 +22,7 @@ Built on [Impacket](https://github.com/fortra/impacket)'s TDS implementation, it
 
 ## Installation
 
-Prefer using [`uv`](https://docs.astral.sh/uv/), a fast Python package manager that installs tools in isolated environments. Alternatively, [`pipx`](https://pypa.github.io/pipx/) or `pip` work as well.
-
-### With [uv](https://docs.astral.sh/uv/) (recommended)
-
-[`uv tool install`](https://docs.astral.sh/uv/guides/tools/#installing-tools) persistently installs the tool and adds it to your `PATH`, similar to `pipx`:
+With [uv](https://docs.astral.sh/uv/) (recommended)
 
 **From [PyPI](https://pypi.org/project/mssqlclient-ng/):**
 
@@ -53,25 +49,7 @@ uv tool upgrade mssqlclient-ng
 ```
 
 > [!TIP]
-> You can also run `mssqlclient-ng` **without installing** it using [`uvx`](https://docs.astral.sh/uv/guides/tools/#running-tools) (alias for `uv tool run`), which creates a temporary isolated environment on the fly:
-> ```bash
-> uvx mssqlclient-ng --help
-> uvx --from git+https://github.com/n3rada/mssqlclient-ng.git mssqlclient-ng --help
-> ```
-
-### With pipx or pip
-
-```bash
-pipx install mssqlclient-ng
-# or from GitHub
-pipx install 'git+https://github.com/n3rada/mssqlclient-ng.git'
-```
-
-```bash
-pip install mssqlclient-ng
-# or from GitHub
-pip install 'git+https://github.com/n3rada/mssqlclient-ng.git'
-```
+> `pipx` or `pip` install with the same URL work as well.
 
 ## Usage
 
