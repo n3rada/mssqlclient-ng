@@ -42,12 +42,12 @@ class Links(BaseAction):
 
         try:
             if database_context.user_service.is_admin():
-                logger.info(
+                logger.success(
                     "Current login is sysadmin. All configured linked servers are visible."
                 )
             else:
-                logger.info(
-                    "Linked server visibility may be restricted by the current login's permissions."
+                logger.warning(
+                    "Only linked servers visible to the current login are returned."
                 )
 
             result_rows = self._get_linked_servers(database_context)
