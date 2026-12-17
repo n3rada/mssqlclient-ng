@@ -41,6 +41,15 @@ class Links(BaseAction):
         logger.info("Retrieving linked SQL servers")
 
         try:
+            if database_context.user_service.is_admin():
+                logger.info(
+                    "Current login is sysadmin. All configured linked servers are visible."
+                )
+            else:
+                logger.info(
+                    "Linked server visibility may be restricted by the current login's permissions."
+                )
+
             result_rows = self._get_linked_servers(database_context)
 
             if not result_rows:
@@ -60,9 +69,6 @@ class Links(BaseAction):
                     "Pass-through entries use the caller's Windows identity (Kerberos delegation required for network hops)"
                 )
 
-            logger.warning(
-                "Only returns the linked servers that user has visibility into"
-            )
             logger.info("Use !link <server> to hop to a linked server")
             logger.info(
                 "Use !linkmap to discover full chains, then !chain <id> to apply one"
